@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <linearGradient id="php" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8892be"/>
+      <stop offset="100%" style="stop-color:#4f5b93"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Grid lines -->
+  <g opacity="0.05" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  <!-- PHP Logo shape -->
+  <ellipse cx="400" cy="180" rx="140" ry="70" fill="url(#php)" opacity="0.9"/>
+  <text x="400" y="195" font-family="monospace" font-size="56" font-weight="bold" fill="white" text-anchor="middle">php</text>
+  <!-- MySQL badge -->
+  <rect x="290" y="275" width="220" height="48" rx="8" fill="#00758f" opacity="0.9"/>
+  <text x="400" y="306" font-family="sans-serif" font-size="22" font-weight="bold" fill="white" text-anchor="middle">MySQL</text>
+  <!-- Title -->
+  <text x="400" y="370" font-family="sans-serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle" opacity="0.9">Web Development Bootcamp</text>
+  <text x="400" y="400" font-family="sans-serif" font-size="14" fill="#8892be" text-anchor="middle">Complete • Beginner to Pro</text>
+  <!-- Code dots decoration -->
+  <circle cx="80" cy="80" r="4" fill="#8892be" opacity="0.4"/>
+  <circle cx="720" cy="80" r="4" fill="#8892be" opacity="0.4"/>
+  <circle cx="80" cy="370" r="4" fill="#8892be" opacity="0.4"/>
+  <circle cx="720" cy="370" r="4" fill="#8892be" opacity="0.4"/>
+</svg>

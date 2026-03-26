@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#064e3b"/>
+      <stop offset="100%" style="stop-color:#065f46"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- FREE badge -->
+  <rect x="275" y="80" width="250" height="70" rx="35" fill="#10b981" opacity="0.9"/>
+  <text x="400" y="125" font-family="sans-serif" font-size="36" font-weight="bold" fill="white" text-anchor="middle">FREE</text>
+  <!-- Code symbol -->
+  <text x="400" y="230" font-family="monospace" font-size="80" fill="white" text-anchor="middle" opacity="0.15">&lt;/&gt;</text>
+  <text x="400" y="225" font-family="monospace" font-size="56" font-weight="bold" fill="#34d399" text-anchor="middle" opacity="0.9">&lt;/&gt;</text>
+  <!-- Title -->
+  <text x="400" y="305" font-family="sans-serif" font-size="24" font-weight="bold" fill="white" text-anchor="middle">Intro to Programming</text>
+  <text x="400" y="335" font-family="sans-serif" font-size="14" fill="#6ee7b7" text-anchor="middle">No Experience Required • Start Today</text>
+  <!-- Stars -->
+  <text x="370" y="390" font-family="sans-serif" font-size="20" fill="#fbbf24">★★★★★</text>
+  <text x="520" y="390" font-family="sans-serif" font-size="13" fill="#a7f3d0">4.9 Rating</text>
+</svg>

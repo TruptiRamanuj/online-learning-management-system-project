@@ -1,0 +1,519 @@
+/* =========================================================
+   LearnHub LMS — Main Stylesheet
+   ========================================================= */
+
+/* ── Custom Properties ─────────────────────────────────── */
+:root {
+  --accent:       #a435f0;   /* Udemy-inspired purple */
+  --accent-dark:  #7719aa;
+  --accent-light: #f0e6ff;
+  --dark:         #1c1d1f;
+  --mid:          #3e4143;
+  --muted:        #6a6f73;
+  --light-bg:     #f7f9fa;
+  --card-shadow:  0 2px 16px rgba(0,0,0,.10);
+  --radius:       10px;
+  --font-body:    'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Sora', sans-serif;
+  --transition:   .2s ease;
+}
+
+/* ── Base ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--dark);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4,h5,h6 { font-family: var(--font-display); font-weight: 700; }
+
+a { text-decoration: none; color: inherit; }
+a:hover { color: var(--accent); }
+
+img { max-width: 100%; height: auto; }
+
+/* ── Accent Utilities ──────────────────────────────────── */
+.text-accent         { color: var(--accent) !important; }
+.bg-accent           { background-color: var(--accent) !important; }
+.border-accent       { border-color: var(--accent) !important; }
+.btn-accent {
+  background-color: var(--accent);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  transition: background var(--transition);
+}
+.btn-accent:hover { background-color: var(--accent-dark); color: #fff; }
+.btn-outline-accent {
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  transition: all var(--transition);
+}
+.btn-outline-accent:hover { background-color: var(--accent); color: #fff; }
+
+/* ── Navbar ────────────────────────────────────────────── */
+.lms-navbar {
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  padding: .75rem 0;
+  z-index: 1040;
+}
+.lms-navbar .navbar-brand { font-size: 1.4rem; color: var(--dark); }
+.lms-navbar .brand-icon {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: grid; place-items: center;
+  color: #fff; font-size: 1.1rem;
+}
+.lms-navbar .nav-link {
+  color: var(--mid);
+  font-weight: 500;
+  font-size: .92rem;
+  padding: .4rem .75rem;
+  border-radius: 6px;
+  transition: background var(--transition), color var(--transition);
+}
+.lms-navbar .nav-link:hover { color: var(--accent); background: var(--accent-light); }
+
+/* Search bar */
+.lms-search .form-control,
+.lms-search .input-group-text { border-color: #d1d7dc; }
+.lms-search .form-control:focus { box-shadow: none; border-color: var(--accent); }
+
+/* Avatar pill */
+.avatar-sm {
+  width: 32px; height: 32px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: inline-grid; place-items: center;
+  font-weight: 700; font-size: .85rem;
+}
+
+/* ── Hero ──────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, #1c1d1f 60%, #2d1b4e 100%);
+  color: #fff;
+  padding: 5rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a435f0' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; }
+.hero .lead { color: #d1d7dc; font-size: 1.1rem; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: .35rem .9rem;
+  font-size: .85rem; font-weight: 500;
+  margin-bottom: 1.2rem;
+}
+
+/* ── Category Pills ───────────────────────────────────── */
+.category-pill {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: #fff;
+  border: 1.5px solid #d1d7dc;
+  border-radius: 50px;
+  padding: .45rem 1rem;
+  font-size: .85rem; font-weight: 600;
+  color: var(--mid);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.category-pill:hover, .category-pill.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* ── Course Card ──────────────────────────────────────── */
+.course-card {
+  border: 1px solid #e8e8e8;
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+  background: #fff;
+  height: 100%;
+  display: flex; flex-direction: column;
+}
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow);
+}
+.course-card .card-img-top {
+  width: 100%; aspect-ratio: 16/9;
+  object-fit: cover;
+  background: #e0e0e0;
+}
+.course-card .card-body { flex: 1; padding: 1rem; }
+.course-card .card-title {
+  font-size: .95rem; font-weight: 700;
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+  margin-bottom: .4rem;
+}
+.course-card .instructor-name { font-size: .78rem; color: var(--muted); }
+.course-card .course-price { font-weight: 800; color: var(--dark); font-size: 1rem; }
+.course-card .original-price {
+  text-decoration: line-through;
+  color: var(--muted); font-size: .85rem;
+}
+.course-card .badge-level {
+  font-size: .72rem;
+  background: var(--accent-light);
+  color: var(--accent);
+  border-radius: 4px;
+  padding: .2rem .5rem;
+}
+
+/* Wishlist heart button */
+.btn-wishlist {
+  position: absolute; top: 8px; right: 8px;
+  background: rgba(255,255,255,.9);
+  border: none; border-radius: 50%;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  cursor: pointer; font-size: 1rem;
+  transition: all var(--transition);
+}
+.btn-wishlist:hover, .btn-wishlist.active { color: #e74c3c; }
+.card-img-wrapper { position: relative; }
+
+/* ── Section Headings ─────────────────────────────────── */
+.section-title { font-size: 1.6rem; font-weight: 800; margin-bottom: .25rem; }
+.section-subtitle { color: var(--muted); }
+
+/* ── Stats Bar ────────────────────────────────────────── */
+.stat-card {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  transition: box-shadow var(--transition);
+}
+.stat-card:hover { box-shadow: var(--card-shadow); }
+.stat-card .stat-number { font-size: 2rem; font-weight: 800; color: var(--accent); }
+.stat-card .stat-label  { font-size: .85rem; color: var(--muted); font-weight: 500; }
+
+/* ── Course Detail Page ───────────────────────────────── */
+.course-hero {
+  background: var(--dark);
+  color: #fff;
+  padding: 3rem 0;
+}
+.course-hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.course-hero .lead { color: #d1d7dc; }
+
+.sticky-enroll-card {
+  position: sticky; top: 90px;
+  border: 1px solid #e8e8e8;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+.sticky-enroll-card .enroll-price { font-size: 2rem; font-weight: 800; }
+
+/* Curriculum accordion */
+.curriculum-item {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .6rem .9rem;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: .9rem;
+}
+.curriculum-item:last-child { border-bottom: none; }
+.curriculum-item .lesson-icon { color: var(--accent); width: 18px; }
+.curriculum-item .lesson-duration { margin-left: auto; color: var(--muted); font-size: .8rem; }
+.curriculum-item.preview-lesson { cursor: pointer; }
+.curriculum-item.preview-lesson:hover { background: var(--accent-light); }
+
+/* Progress bar */
+.progress-bar-accent { background-color: var(--accent); }
+
+/* ── Dashboard Sidebar ────────────────────────────────── */
+.dash-sidebar {
+  background: var(--dark);
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+  position: sticky; top: 0;
+}
+.dash-sidebar .sidebar-logo {
+  color: #fff; font-size: 1.2rem; font-weight: 700;
+  padding: .5rem .75rem 1.5rem;
+  display: flex; align-items: center; gap: .6rem;
+}
+.dash-sidebar .sidebar-logo .brand-icon {
+  background: var(--accent); border-radius: 8px;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+}
+.dash-sidebar .nav-link {
+  color: #a8b0c0;
+  border-radius: 8px;
+  padding: .6rem 1rem;
+  font-size: .9rem;
+  font-weight: 500;
+  display: flex; align-items: center; gap: .65rem;
+  transition: all var(--transition);
+}
+.dash-sidebar .nav-link:hover,
+.dash-sidebar .nav-link.active {
+  background: rgba(164,53,240,.2);
+  color: #fff;
+}
+.dash-sidebar .nav-link i { font-size: 1.1rem; width: 20px; text-align: center; }
+.dash-sidebar .sidebar-section {
+  font-size: .72rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: #5a6378; padding: 1rem 1rem .3rem;
+}
+
+/* ── Admin / Instructor Dashboard Cards ───────────────── */
+.dash-card {
+  background: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.dash-card .icon-box {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: grid; place-items: center;
+  font-size: 1.4rem; flex-shrink: 0;
+}
+.dash-card .dash-num { font-size: 1.8rem; font-weight: 800; line-height: 1; }
+.dash-card .dash-lbl { font-size: .82rem; color: var(--muted); }
+
+/* ── Tables ───────────────────────────────────────────── */
+.lms-table { border-collapse: separate; border-spacing: 0; }
+.lms-table thead th {
+  background: var(--light-bg);
+  font-size: .8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em;
+  color: var(--muted);
+  border: none; padding: .85rem 1rem;
+}
+.lms-table tbody tr:hover { background: #fafafa; }
+.lms-table td { padding: .85rem 1rem; vertical-align: middle; border-color: #f0f0f0; }
+
+/* ── Badges ───────────────────────────────────────────── */
+.badge-approved  { background: #d4edda; color: #155724; }
+.badge-pending   { background: #fff3cd; color: #856404; }
+.badge-rejected  { background: #f8d7da; color: #721c24; }
+.badge-draft     { background: #e2e3e5; color: #383d41; }
+
+/* ── Forms ────────────────────────────────────────────── */
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .2rem rgba(164,53,240,.15);
+}
+.form-label { font-weight: 600; font-size: .9rem; }
+
+/* ── Auth pages ───────────────────────────────────────── */
+.auth-page {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  background: var(--light-bg);
+}
+.auth-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 30px rgba(0,0,0,.08);
+  max-width: 440px; width: 100%;
+  margin: auto;
+}
+.auth-divider {
+  display: flex; align-items: center; gap: 1rem;
+  color: var(--muted); font-size: .85rem; margin: 1.2rem 0;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ''; flex: 1; height: 1px; background: #e8e8e8;
+}
+
+/* ── Video player ──────────────────────────────────────── */
+.video-wrapper {
+  position: relative; padding-bottom: 56.25%;
+  background: #000; border-radius: var(--radius);
+  overflow: hidden;
+}
+.video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ── Lesson sidebar (learn page) ──────────────────────── */
+.learn-sidebar {
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+  border-left: 1px solid #e8e8e8;
+  background: #fff;
+}
+.learn-sidebar .lesson-item {
+  display: flex; align-items: center; gap: .65rem;
+  padding: .7rem 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid #f4f4f4;
+  font-size: .88rem;
+  transition: background var(--transition);
+}
+.learn-sidebar .lesson-item:hover { background: var(--accent-light); }
+.learn-sidebar .lesson-item.active { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+.learn-sidebar .lesson-item .check-icon { color: #27ae60; font-size: 1rem; }
+
+/* ── Review Stars ──────────────────────────────────────── */
+.star-input label { cursor: pointer; font-size: 1.5rem; color: #ccc; transition: color var(--transition); }
+.star-input input:checked ~ label,
+.star-input label:hover,
+.star-input label:hover ~ label { color: #f1c40f; }
+.star-input { display: flex; flex-direction: row-reverse; width: fit-content; }
+
+/* ── Footer ────────────────────────────────────────────── */
+.lms-footer {
+  background: var(--dark);
+  color: #a8b0c0;
+}
+.lms-footer .navbar-brand { color: #fff; }
+.footer-links li { margin-bottom: .5rem; }
+.footer-links a { color: #a8b0c0; font-size: .88rem; transition: color var(--transition); }
+.footer-links a:hover { color: #fff; }
+.social-link {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,.08);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: #a8b0c0; font-size: 1rem;
+  transition: all var(--transition);
+}
+.social-link:hover { background: var(--accent); color: #fff; }
+
+/* ── Responsive tweaks ─────────────────────────────────── */
+@media (max-width: 991px) {
+  .dash-sidebar { min-height: auto; }
+  .sticky-enroll-card { position: static; }
+  .learn-sidebar { height: auto; border-left: none; border-top: 1px solid #e8e8e8; }
+}
+
+/* ── Utility ───────────────────────────────────────────── */
+.cursor-pointer { cursor: pointer; }
+.rounded-lms { border-radius: var(--radius) !important; }
+.bg-light-lms  { background: var(--light-bg) !important; }
+
+/* Spinner overlay */
+.spinner-overlay {
+  position: fixed; inset: 0;
+  background: rgba(255,255,255,.7);
+  display: grid; place-items: center;
+  z-index: 9999;
+}
+
+/* Toast */
+.lms-toast {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  z-index: 9998; min-width: 280px;
+}
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s infinite;
+  border-radius: 6px;
+}
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Course detail page enhancements ───────────────── */
+.course-hero-inner { padding: 2.5rem 0; }
+
+#curriculumAccordion .accordion-button { background: var(--light-bg); }
+#curriculumAccordion .accordion-button:not(.collapsed) {
+  background: var(--accent-light); color: var(--accent); box-shadow: none;
+}
+#curriculumAccordion .curriculum-item:hover { background: var(--accent-light); }
+#curriculumAccordion .preview-lesson:hover { cursor: pointer; }
+#desc-content { transition: max-height .4s ease; }
+
+/* Rating progress bars */
+.progress { border-radius: 4px; background: #e8e8e8; }
+
+/* Preview modal */
+#preview-modal { animation: fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+
+/* ── Great Learning Inspired Enhancements ────────────── */
+
+/* Video hover card on course listing */
+.gl-course-card .video-hover-wrapper {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+}
+.gl-course-card:hover .play-overlay {
+  opacity: 1 !important;
+}
+.gl-course-card:hover .course-thumb {
+  transform: scale(1.04);
+}
+
+/* Category tabs */
+.cat-tab {
+  transition: all .2s !important;
+  font-size: .82rem !important;
+}
+.active-tab {
+  background: var(--accent) !important;
+  color: white !important;
+  border-color: var(--accent) !important;
+}
+
+/* Course item fade-in when filtering */
+.course-item { animation: fadeInUp .3s ease; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Curriculum section/lesson polish */
+#curriculumAccordion .accordion-button { background: var(--light-bg); font-size: .93rem; }
+#curriculumAccordion .accordion-button:not(.collapsed) {
+  background: var(--accent-light); color: var(--accent); box-shadow: none;
+}
+#curriculumAccordion .curriculum-item { transition: background .15s; }
+#curriculumAccordion .curriculum-item:hover { background: var(--accent-light); }
+
+/* Floating particle animation */
+@keyframes float {
+  0%   { transform: translateY(0) rotate(0deg); opacity: .7; }
+  100% { transform: translateY(-30px) rotate(180deg); opacity: .2; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(164,53,240,.4); }
+  50%       { opacity: .5; box-shadow: 0 0 0 8px rgba(164,53,240,0); }
+}
+
+/* Testimonial card hover glow */
+section [style*="border:1px solid #e8e8e8"]:hover {
+  border-color: var(--accent) !important;
+}
+
+/* Inset helper */
+.inset-0 { top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; }

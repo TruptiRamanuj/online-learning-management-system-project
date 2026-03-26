@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00111a"/><stop offset="100%" style="stop-color:#003344"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="140" rx="160" ry="40" fill="#00758f" opacity="0.9"/>
+  <rect x="240" y="140" width="320" height="80" fill="#00758f" opacity="0.7"/>
+  <ellipse cx="400" cy="220" rx="160" ry="40" fill="#00758f" opacity="0.8"/>
+  <rect x="240" y="220" width="320" height="60" fill="#00758f" opacity="0.5"/>
+  <ellipse cx="400" cy="280" rx="160" ry="35" fill="#00758f" opacity="0.6"/>
+  <text x="400" y="155" font-family="monospace" font-size="28" font-weight="bold" fill="white" text-anchor="middle">DATABASE</text>
+  <text x="400" y="365" font-family="sans-serif" font-size="26" font-weight="bold" fill="white" text-anchor="middle">MySQL — Complete Bootcamp</text>
+  <text x="400" y="400" font-family="sans-serif" font-size="13" fill="#5bc8e0" text-anchor="middle">SQL • Queries • Joins • Stored Procedures • Optimization</text>
+</svg>
